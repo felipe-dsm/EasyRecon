@@ -18,17 +18,7 @@ O projeto busca oferecer a iniciantes e entusiastas uma experiência intuitiva, 
 
 Não se aplica.
 
-## Funcionalidades planejadas
-
-- Resolução DNS direta e reversa
-- Descoberta de hosts por ping sweep
-- Varredura de portas TCP
-- Coleta básica de banners
-- Fluxo integrado de reconhecimento
-
-As funcionalidades serão desenvolvidas progressivamente durante as próximas sprints. O EasyRecon deve ser utilizado somente em redes e sistemas próprios ou devidamente autorizados.
-
-## Funcionalidades disponíveis
+## O que esta versão entrega
 
 Nesta versão, o EasyRecon oferece:
 
@@ -37,10 +27,12 @@ Nesta versão, o EasyRecon oferece:
 - Menu interativo em português.
 - Tratamento de erros quando a consulta não retorna resultados.
 
+A versão final cobre o fluxo de DNS. A descoberta de hosts, a varredura de portas, a coleta de banners e o fluxo integrado da proposta inicial ficaram no backlog.
+
 ## Requisitos
 
-- Python 3
-- Acesso à rede para realizar consultas DNS
+- Docker com Compose v2 para executar em container ou Python 3 para executar diretamente.
+- Acesso à rede para consultas externas. A demonstração com `localhost` usa a configuração local de nomes.
 
 O EasyRecon utiliza somente a biblioteca padrão do Python durante sua execução.
 
@@ -52,9 +44,42 @@ Clone o repositório:
 git clone https://github.com/felipe-dsm/EasyRecon.git
 cd EasyRecon
 ```
+
+Com Docker, construa a imagem e veja uma demonstração de DNS direto e reverso usando endereços locais. O container termina quando a demonstração acaba.
+
+```bash
+docker compose up --build
+```
+
+Para usar o menu interativo no container recém-construído, rode:
+
+```bash
+docker compose run --rm easyrecon --menu
+```
+
+Também é possível rodar diretamente com `python3 easyrecon.py`. Escolha `1` para consultar um domínio ou IPv4 e `0` para sair. Para reproduzir a demonstração, use `localhost` e `127.0.0.1`. Para um IP externo, o resultado reverso depende da configuração do resolvedor do sistema e da existência de um registro PTR.
+
+## Como verificar
+
+Em Linux ou macOS, execute na raiz do repositório:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python -m compileall -q easyrecon.py dns_resolver.py
+python -m ruff check .
+python -m pytest -q
+```
+
+O workflow de CI executa compilação, lint, testes e a demonstração em container nos pushes e pull requests.
+
 ## Documentação
 
 - [Proposta do produto](docs/proposta.md)
 - [Backlog e quadro do projeto](https://github.com/users/felipe-dsm/projects/2)
 - [Registro do uso de inteligência artificial](docs/uso-de-ia.md)
 - [Vídeo de apresentação da Sprint 0](https://youtu.be/aFlgH47uOUk)
+- [Métricas da Sprint 2](docs/metricas-02.md)
+- [Mapa do fluxo de valor](docs/fluxo-de-valor.md)
+- [Retrospectiva final](docs/retrospectiva-02.md)

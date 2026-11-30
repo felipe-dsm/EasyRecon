@@ -1,5 +1,6 @@
 import easyrecon
 
+
 def test_executar_dns_usa_resolucao_direta_para_dominio(
     monkeypatch,
     capsys,

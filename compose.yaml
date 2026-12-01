@@ -1,0 +1,4 @@
+services:
+  easyrecon:
+    build: .
+    stdin_open: true

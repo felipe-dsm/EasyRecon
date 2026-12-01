@@ -17,7 +17,7 @@ def dns_direto(host_nome):
             "Lista de endereços IPv4 associados ao nome do domínio:\n"
         )
 
-        for ip in lista_ip:
+        for ip in dict.fromkeys(lista_ip):
             resultado += f"- {ip}\n"
 
         return resultado.strip()

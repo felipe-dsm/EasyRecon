@@ -1,9 +1,11 @@
 import socket
+
 import dns_resolver
+
 
 def test_dns_direto_retorna_enderecos_ipv4(monkeypatch):
     def resposta_falsa(host_nome):
-        return host_nome, [], ["192.0.2.10", "192.0.2.20"]
+        return host_nome, [], ["192.0.2.10", "192.0.2.20", "192.0.2.10"]
 
     monkeypatch.setattr(
         dns_resolver.socket,

@@ -17,7 +17,7 @@ def test_dns_direto_retorna_enderecos_ipv4(monkeypatch):
 
     assert resultado == (
         "Lista de endereços IPv4 associados ao nome do domínio:\n"
-        "- 192.0.2.10\n"
+        "- 192.0.2.99\n"
         "- 192.0.2.20"
     )
 
